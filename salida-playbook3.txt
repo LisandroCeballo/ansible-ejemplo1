@@ -1,0 +1,50 @@
+# Salida playbook3
+
+
+
+
+(.venv) root@VM1-DEBIAN:/home/Netmiko/ansible/ejemplo1# ansible-playbook -i inventario.ini playbook3.yaml
+
+PLAY [Play para usar variables de otros hosts] ************************************************************************************************************************
+
+TASK [Definir una variable y le asigna el valor del atributo hosts_group del Modelo de Datos] *************************************************************************
+ok: [localhost]
+
+PLAY [Play para mostrar la variable de otro host (localhost)] *********************************************************************************************************
+
+TASK [Mostrar interfaces de cada dispositivo] *************************************************************************************************************************
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: Importing 'to_bytes' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: Importing 'to_text' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: Importing 'to_native' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: The `ansible.module_utils.common._collections_compat` module is deprecated. This feature will be removed from ansible-core version 2.24. Use `collections.abc` from the Python standard library instead.
+[DEPRECATION WARNING]: Passing `warnings` to `exit_json` or `fail_json` is deprecated. This feature will be removed from ansible-core version 2.23. Use `AnsibleModule.warn` instead.
+ok: [SW3]
+ok: [SW1]
+
+TASK [Mostrar salida de interfaces] ***********************************************************************************************************************************
+ok: [SW1] => {
+    "interface_output.stdout_lines": [
+        [
+            "Interface              IP-Address      OK? Method Status                Protocol",
+            "GigabitEthernet0/0     unassigned      YES unset  up                    up      ",
+            "GigabitEthernet0/1     192.168.130.240 YES NVRAM  up                    up      ",
+            "GigabitEthernet0/2     unassigned      YES unset  up                    up"
+        ]
+    ]
+}
+ok: [SW3] => {
+    "interface_output.stdout_lines": [
+        [
+            "Interface              IP-Address      OK? Method Status                Protocol",
+            "GigabitEthernet0/0     unassigned      YES unset  up                    up      ",
+            "GigabitEthernet0/1     unassigned      YES unset  up                    up      ",
+            "GigabitEthernet0/2     192.168.130.241 YES NVRAM  up                    up"
+        ]
+    ]
+}
+
+PLAY RECAP ************************************************************************************************************************************************************
+SW1                        : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+SW3                        : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+localhost                  : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

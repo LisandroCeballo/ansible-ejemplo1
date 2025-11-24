@@ -1,0 +1,2 @@
+# Ansible host variables for SW3
+ansible_password: cisco123

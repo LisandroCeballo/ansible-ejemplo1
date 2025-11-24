@@ -1,0 +1,2 @@
+# Ansible host variables for SW1
+ansible_password: cisco123

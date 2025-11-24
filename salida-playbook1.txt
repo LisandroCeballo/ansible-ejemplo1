@@ -1,0 +1,66 @@
+# Salida playbook 1
+
+
+(.venv) root@VM1-DEBIAN:/home/Netmiko/ansible/ejemplo1# ansible-playbook -i inventario.ini playbook1.yaml
+
+PLAY [Playbook para ver salidas de comandos de consulta sobre dispositivos Cisco IOS de acceso] ***********************************************************************
+
+TASK [Ejecutar comandos de consulta en los dispositivos de acceso] ****************************************************************************************************
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: Importing 'to_bytes' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: Importing 'to_text' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: Importing 'to_native' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: The `ansible.module_utils.common._collections_compat` module is deprecated. This feature will be removed from ansible-core version 2.24. Use `collections.abc` from the Python standard library instead.
+[DEPRECATION WARNING]: Passing `warnings` to `exit_json` or `fail_json` is deprecated. This feature will be removed from ansible-core version 2.23. Use `AnsibleModule.warn` instead.
+ok: [SW1]
+ok: [SW3]
+
+TASK [Mostrar informacion de los dispositivos de acceso] **************************************************************************************************************
+ok: [SW1] => {
+    "device_info.stdout_lines": [
+        [
+            "Interface              IP-Address      OK? Method Status                Protocol",
+            "GigabitEthernet0/0     unassigned      YES unset  up                    up      ",
+            "GigabitEthernet0/1     192.168.130.240 YES NVRAM  up                    up      ",
+            "GigabitEthernet0/2     unassigned      YES unset  up                    up"
+        ],
+        [
+            "VLAN Name                             Status    Ports",
+            "---- -------------------------------- --------- -------------------------------",
+            "1    default                          active    Gi0/0",
+            "10   VLAN0010                         active    Gi0/2",
+            "20   Produccion                       active    ",
+            "30   Ingenieria                       active    ",
+            "1002 fddi-default                     act/unsup ",
+            "1003 token-ring-default               act/unsup ",
+            "1004 fddinet-default                  act/unsup ",
+            "1005 trnet-default                    act/unsup"
+        ]
+    ]
+}
+ok: [SW3] => {
+    "device_info.stdout_lines": [
+        [
+            "Interface              IP-Address      OK? Method Status                Protocol",
+            "GigabitEthernet0/0     unassigned      YES unset  up                    up      ",
+            "GigabitEthernet0/1     unassigned      YES unset  up                    up      ",
+            "GigabitEthernet0/2     192.168.130.241 YES NVRAM  up                    up"
+        ],
+        [
+            "VLAN Name                             Status    Ports",
+            "---- -------------------------------- --------- -------------------------------",
+            "1    default                          active    Gi0/0, Gi0/1",
+            "10   Procuccion                       active    ",
+            "20   Ingenieria                       active    ",
+            "30   Finanzas                         active    ",
+            "1002 fddi-default                     act/unsup ",
+            "1003 token-ring-default               act/unsup ",
+            "1004 fddinet-default                  act/unsup ",
+            "1005 trnet-default                    act/unsup"
+        ]
+    ]
+}
+
+PLAY RECAP ************************************************************************************************************************************************************
+SW1                        : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+SW3                        : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0  

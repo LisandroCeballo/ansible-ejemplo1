@@ -1,0 +1,61 @@
+# Playbook para visualizar variables
+# By Ed Scrimaglia
+
+---
+- name: Playbook para mostrar variables
+  hosts: cisco_ios_access
+  gather_facts: false
+
+  vars_files:
+    - "./modelo_datos/modelo_datos.yaml"
+
+  tasks:
+    - name: Mostrar variables desde el modelo de datos
+      ansible.builtin.debug:
+        var: modelo.metadatos
+      delegate_to: localhost
+
+    - name: Mostrar variables usando comando msg en lugar de var
+      ansible.builtin.debug:
+        msg: "Proyecto: {{ modelo.metadatos.proyecto }}, Version: {{ modelo.metadatos.version }}, Autor: {{ modelo.metadatos.autor }}}"
+      delegate_to: localhost
+
+    - name: Mostrar variables de hosts
+      ansible.builtin.debug:
+        var: hostvars[inventory_hostname]
+
+    - name: Mostrar variables que dependen de una iteracion
+      ansible.builtin.debug:
+        msg: |
+          {% for device in modelo.infra_spec.devices %}
+          Hostname: {{ device.hostname }}
+          {% endfor %}
+      delegate_to: localhost
+
+  # set_fact es un módulo que permite crear variables dinámicamente durante la ejecución del playbook
+  # El playbook tiene una variable llamada modelo, viene de un archivo YAML cargado con vars_files
+  # Se copia el contenido de modelo → infra_spec → devices a una nueva variable llamada devices_var
+
+    - name: Crear variables en Ansible
+      ansible.builtin.set_fact:
+        devices_var: "{{ modelo.infra_spec.devices }}"
+
+    - name: Mostrar variables de hosts despues de crear variables
+      ansible.builtin.debug:
+        var: hostvars[inventory_hostname]
+
+ #  playbook_dir es una variable especial de Ansible que indica la ruta absoluta del directorio donde está guardado el playbook que se está ejecutando.   
+ #  /home/Netmiko/ansible/ejemplo1/playbook1.yaml
+ #  playbook_dir == /home/Netmiko/ansible/ejemplo1
+ #  playbook_dir NO pertenece a los hosts. Es una variable local al controlador ansible
+ #  Lo que realmente ocurre, Se está buscando una variable llamada playbook_dir dentro de las variables del host actual, aunque esa variable no está en el host, sino en el contexto del playbook
+ #  Es como si fueras al inventario de SW1 a preguntar “¿dónde está guardado mi playbook en la VM?”. Obviamente el switch no sabe nada de eso — pero Ansible igual inserta esa variable en el contexto.
+ #  Lo que hace es: Para el host actual (SW1, SW2, etc.) Mostrar la variable playbook_dir Que realmente está definida globalmente en Ansible
+    - name: Mostrar una variable especifica del hostvars
+      ansible.builtin.debug:
+        var: hostvars[inventory_hostname].playbook_dir
+
+    - name: Mostra el contenido del archivo JSON Schema
+      ansible.builtin.debug:
+        msg: "{{ lookup('file', 'json_files/validador_modelo.json') | from_json }}"
+      delegate_to: localhost

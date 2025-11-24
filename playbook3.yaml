@@ -1,0 +1,35 @@
+# Playbook para leer el modelo de datos y pasarlo entre Plays como variables entre hosts
+# By Ed Scrimaglia
+# IMPORTANTE, PLAY NO SON PLAYBOOKS, SI NO TASKS
+
+---
+- name: Play para usar variables de otros hosts
+  hosts: localhost
+  gather_facts: false
+
+  vars_files:
+    - ./modelo_datos/modelo_datos.yaml
+
+  tasks:
+    - name: Definir una variable y le asigna el valor del atributo hosts_group del Modelo de Datos
+      ansible.builtin.set_fact:
+        modelo: "{{ modelo }}"
+
+# ¿Qué es hostvars? diccionario gigante que contiene todas las variables de todos los hosts del inventario
+# ¿Para qué sirve hostvars? Acceder a variables de otro host msg: "{{ hostvars['SW2'].ansible_host }}"
+# Acceder a facts (gather_facts) de otros hosts hostvars['server1'].ansible_facts['distribution']
+
+- name: Play para mostrar la variable de otro host (localhost)
+  hosts: "{{ hostvars['localhost'].modelo.infra_spec.hosts_group }}"
+  gather_facts: false
+
+  tasks:
+    - name: Mostrar interfaces de cada dispositivo
+      cisco.ios.ios_command:
+        commands:
+          - show ip interface brief
+      register: interface_output
+
+    - name: Mostrar salida de interfaces
+      ansible.builtin.debug:
+        var: interface_output.stdout_lines

@@ -1,0 +1,970 @@
+# salida playbook2
+
+
+
+(.venv) root@VM1-DEBIAN:/home/Netmiko/ansible/ejemplo1# ansible-playbook -i inventario.ini playbook2.yaml
+
+PLAY [Playbook para mostrar variables] ********************************************************************************************************************************
+
+TASK [Mostrar variables desde el modelo de datos] *********************************************************************************************************************
+ok: [SW1 -> localhost] => {
+    "modelo.metadatos": {
+        "autor": "Ed Scrimaglia",
+        "fecha_creacion": "2024-06-15",
+        "proyecto": "Simulacro de Caso de Uso",
+        "time_zone": "America/Argentina/Buenos_Aires",
+        "version": "1.0"
+    }
+}
+ok: [SW3 -> localhost] => {
+    "modelo.metadatos": {
+        "autor": "Ed Scrimaglia",
+        "fecha_creacion": "2024-06-15",
+        "proyecto": "Simulacro de Caso de Uso",
+        "time_zone": "America/Argentina/Buenos_Aires",
+        "version": "1.0"
+    }
+}
+
+TASK [Mostrar variables usando comando msg en lugar de var] ***********************************************************************************************************
+ok: [SW1 -> localhost] => {
+    "msg": "Proyecto: Simulacro de Caso de Uso, Version: 1.0, Autor: Ed Scrimaglia}"
+}
+ok: [SW3 -> localhost] => {
+    "msg": "Proyecto: Simulacro de Caso de Uso, Version: 1.0, Autor: Ed Scrimaglia}"
+}
+
+TASK [Mostrar variables de hosts] *************************************************************************************************************************************
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: Importing 'to_bytes' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: Importing 'to_text' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: Importing 'to_native' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: The `ansible.module_utils.common._collections_compat` module is deprecated. This feature will be removed from ansible-core version 2.24. Use `collections.abc` from the Python standard library instead.
+ok: [SW1] => {
+    "hostvars[inventory_hostname]": {
+        "ansible_become": true,
+        "ansible_become_method": "ansible.netcommon.enable",
+        "ansible_become_password": "cisco123",
+        "ansible_check_mode": false,
+        "ansible_config_file": null,
+        "ansible_connection": "ansible.netcommon.network_cli.network_cli",
+        "ansible_diff_mode": false,
+        "ansible_facts": {},
+        "ansible_forks": 5,
+        "ansible_host": "192.168.130.240",
+        "ansible_inventory_sources": [
+            "/home/Netmiko/ansible/ejemplo1/inventario.ini"
+        ],
+        "ansible_network_os": "cisco.ios.ios",
+        "ansible_password": "cisco123",
+        "ansible_playbook_python": "/home/Netmiko/ansible/ejemplo1/.venv/bin/python3",
+        "ansible_run_tags": [
+            "all"
+        ],
+        "ansible_skip_tags": [],
+        "ansible_user": "cisco",
+        "ansible_verbosity": 0,
+        "ansible_version": {
+            "full": "2.20.0",
+            "major": 2,
+            "minor": 20,
+            "revision": 0,
+            "string": "2.20.0"
+        },
+        "group_names": [
+            "cisco_ios_access"
+        ],
+        "groups": {
+            "all": [
+                "SW1",
+                "SW3"
+            ],
+            "cisco_ios_access": [
+                "SW1",
+                "SW3"
+            ],
+            "ungrouped": []
+        },
+        "inventory_dir": "/home/Netmiko/ansible/ejemplo1",
+        "inventory_file": "/home/Netmiko/ansible/ejemplo1/inventario.ini",
+        "inventory_hostname": "SW1",
+        "inventory_hostname_short": "SW1",
+        "playbook_dir": "/home/Netmiko/ansible/ejemplo1"
+    }
+}
+ok: [SW3] => {
+    "hostvars[inventory_hostname]": {
+        "ansible_become": true,
+        "ansible_become_method": "ansible.netcommon.enable",
+        "ansible_become_password": "cisco123",
+        "ansible_check_mode": false,
+        "ansible_config_file": null,
+        "ansible_connection": "ansible.netcommon.network_cli.network_cli",
+        "ansible_diff_mode": false,
+        "ansible_facts": {},
+        "ansible_forks": 5,
+        "ansible_host": "192.168.130.241",
+        "ansible_inventory_sources": [
+            "/home/Netmiko/ansible/ejemplo1/inventario.ini"
+        ],
+        "ansible_network_os": "cisco.ios.ios",
+        "ansible_password": "cisco123",
+        "ansible_playbook_python": "/home/Netmiko/ansible/ejemplo1/.venv/bin/python3",
+        "ansible_run_tags": [
+            "all"
+        ],
+        "ansible_skip_tags": [],
+        "ansible_user": "cisco",
+        "ansible_verbosity": 0,
+        "ansible_version": {
+            "full": "2.20.0",
+            "major": 2,
+            "minor": 20,
+            "revision": 0,
+            "string": "2.20.0"
+        },
+        "group_names": [
+            "cisco_ios_access"
+        ],
+        "groups": {
+            "all": [
+                "SW1",
+                "SW3"
+            ],
+            "cisco_ios_access": [
+                "SW1",
+                "SW3"
+            ],
+            "ungrouped": []
+        },
+        "inventory_dir": "/home/Netmiko/ansible/ejemplo1",
+        "inventory_file": "/home/Netmiko/ansible/ejemplo1/inventario.ini",
+        "inventory_hostname": "SW3",
+        "inventory_hostname_short": "SW3",
+        "playbook_dir": "/home/Netmiko/ansible/ejemplo1"
+    }
+}
+
+TASK [Mostrar variables que dependen de una iteracion] ****************************************************************************************************************
+ok: [SW1 -> localhost] => {
+    "msg": "Hostname: SW1\nHostname: SW3\n"
+}
+ok: [SW3 -> localhost] => {
+    "msg": "Hostname: SW1\nHostname: SW3\n"
+}
+
+TASK [Crear variables en Ansible] *************************************************************************************************************************************
+ok: [SW1]
+ok: [SW3]
+
+TASK [Mostrar variables de hosts despues de crear variables] **********************************************************************************************************
+ok: [SW3] => {
+    "hostvars[inventory_hostname]": {
+        "ansible_become": true,
+        "ansible_become_method": "ansible.netcommon.enable",
+        "ansible_become_password": "cisco123",
+        "ansible_check_mode": false,
+        "ansible_config_file": null,
+        "ansible_connection": "ansible.netcommon.network_cli.network_cli",
+        "ansible_diff_mode": false,
+        "ansible_facts": {},
+        "ansible_forks": 5,
+        "ansible_host": "192.168.130.241",
+        "ansible_inventory_sources": [
+            "/home/Netmiko/ansible/ejemplo1/inventario.ini"
+        ],
+        "ansible_network_os": "cisco.ios.ios",
+        "ansible_password": "cisco123",
+        "ansible_playbook_python": "/home/Netmiko/ansible/ejemplo1/.venv/bin/python3",
+        "ansible_run_tags": [
+            "all"
+        ],
+        "ansible_skip_tags": [],
+        "ansible_user": "cisco",
+        "ansible_verbosity": 0,
+        "ansible_version": {
+            "full": "2.20.0",
+            "major": 2,
+            "minor": 20,
+            "revision": 0,
+            "string": "2.20.0"
+        },
+        "devices_var": [
+            {
+                "config_spec": [
+                    {
+                        "config_file": "vlan.cfg",
+                        "data_path": "vlans",
+                        "template": "vlans.j2"
+                    },
+                    {
+                        "config_file": "int_trunk.cfg",
+                        "data_path": "interfaces",
+                        "template": "int_trunk.j2"
+                    },
+                    {
+                        "config_file": "int_access.cfg",
+                        "data_path": "interfaces",
+                        "template": "int_access.j2"
+                    }
+                ],
+                "connection": {
+                    "device_type": "cisco_ios",
+                    "global_delay_factor": 1,
+                    "host": "192.168.130.240",
+                    "password": "cisco123",
+                    "ssh_config_file": "~/.ssh/config",
+                    "username": "cisco"
+                },
+                "hostname": "SW1",
+                "interfaces": [
+                    {
+                        "allowed_vlans": [
+                            10,
+                            20,
+                            30
+                        ],
+                        "description": "Conexion a SW3",
+                        "mode": "trunk",
+                        "name": "GigabitEthernet0/0",
+                        "trunk_mode": "auto",
+                        "vlan": null
+                    },
+                    {
+                        "allowed_vlans": null,
+                        "description": "Conexion a VPX-1",
+                        "mode": "access",
+                        "name": "GigabitEthernet0/1",
+                        "trunk_mode": null,
+                        "vlan": 10
+                    }
+                ],
+                "management": {
+                    "interface": "GigabitEthernet0/1",
+                    "ip": "192.168.130.240"
+                },
+                "vlans": [
+                    {
+                        "id": 10,
+                        "name": "Ingenieria"
+                    },
+                    {
+                        "id": 20,
+                        "name": "Produccion"
+                    },
+                    {
+                        "id": 30,
+                        "name": "Finanzas"
+                    }
+                ]
+            },
+            {
+                "config_spec": [
+                    {
+                        "config_file": "vlan.cfg",
+                        "data_path": "vlans",
+                        "template": "vlans.j2",
+                        "type": "vlans"
+                    },
+                    {
+                        "config_file": "int_trunk.cfg",
+                        "data_path": "interfaces",
+                        "template": "int_trunk.j2",
+                        "type": "interfaces_trunk"
+                    },
+                    {
+                        "config_file": "int_access.cfg",
+                        "data_path": "interfaces",
+                        "template": "int_access.j2",
+                        "type": "interfaces_access"
+                    }
+                ],
+                "connection": {
+                    "device_type": "cisco_ios",
+                    "global_delay_factor": 1,
+                    "host": "192.168.130.241",
+                    "password": "cisco123",
+                    "ssh_config_file": "~/.ssh/config",
+                    "username": "cisco"
+                },
+                "hostname": "SW3",
+                "interfaces": [
+                    {
+                        "allowed_vlans": [
+                            10,
+                            20,
+                            30
+                        ],
+                        "description": "Conexion a SW1",
+                        "mode": "trunk",
+                        "name": "GigabitEthernet0/0",
+                        "trunk_mode": "auto",
+                        "vlan": null
+                    }
+                ],
+                "management": {
+                    "interface": "GigabitEthernet0/2",
+                    "ip": "192.168.130.241"
+                },
+                "vlans": [
+                    {
+                        "id": 10,
+                        "name": "Ingenieria"
+                    },
+                    {
+                        "id": 20,
+                        "name": "Produccion"
+                    },
+                    {
+                        "id": 30,
+                        "name": "Finanzas"
+                    }
+                ]
+            }
+        ],
+        "group_names": [
+            "cisco_ios_access"
+        ],
+        "groups": {
+            "all": [
+                "SW1",
+                "SW3"
+            ],
+            "cisco_ios_access": [
+                "SW1",
+                "SW3"
+            ],
+            "ungrouped": []
+        },
+        "inventory_dir": "/home/Netmiko/ansible/ejemplo1",
+        "inventory_file": "/home/Netmiko/ansible/ejemplo1/inventario.ini",
+        "inventory_hostname": "SW3",
+        "inventory_hostname_short": "SW3",
+        "playbook_dir": "/home/Netmiko/ansible/ejemplo1"
+    }
+}
+ok: [SW1] => {
+    "hostvars[inventory_hostname]": {
+        "ansible_become": true,
+        "ansible_become_method": "ansible.netcommon.enable",
+        "ansible_become_password": "cisco123",
+        "ansible_check_mode": false,
+        "ansible_config_file": null,
+        "ansible_connection": "ansible.netcommon.network_cli.network_cli",
+        "ansible_diff_mode": false,
+        "ansible_facts": {},
+        "ansible_forks": 5,
+        "ansible_host": "192.168.130.240",
+        "ansible_inventory_sources": [
+            "/home/Netmiko/ansible/ejemplo1/inventario.ini"
+        ],
+        "ansible_network_os": "cisco.ios.ios",
+        "ansible_password": "cisco123",
+        "ansible_playbook_python": "/home/Netmiko/ansible/ejemplo1/.venv/bin/python3",
+        "ansible_run_tags": [
+            "all"
+        ],
+        "ansible_skip_tags": [],
+        "ansible_user": "cisco",
+        "ansible_verbosity": 0,
+        "ansible_version": {
+            "full": "2.20.0",
+            "major": 2,
+            "minor": 20,
+            "revision": 0,
+            "string": "2.20.0"
+        },
+        "devices_var": [
+            {
+                "config_spec": [
+                    {
+                        "config_file": "vlan.cfg",
+                        "data_path": "vlans",
+                        "template": "vlans.j2"
+                    },
+                    {
+                        "config_file": "int_trunk.cfg",
+                        "data_path": "interfaces",
+                        "template": "int_trunk.j2"
+                    },
+                    {
+                        "config_file": "int_access.cfg",
+                        "data_path": "interfaces",
+                        "template": "int_access.j2"
+                    }
+                ],
+                "connection": {
+                    "device_type": "cisco_ios",
+                    "global_delay_factor": 1,
+                    "host": "192.168.130.240",
+                    "password": "cisco123",
+                    "ssh_config_file": "~/.ssh/config",
+                    "username": "cisco"
+                },
+                "hostname": "SW1",
+                "interfaces": [
+                    {
+                        "allowed_vlans": [
+                            10,
+                            20,
+                            30
+                        ],
+                        "description": "Conexion a SW3",
+                        "mode": "trunk",
+                        "name": "GigabitEthernet0/0",
+                        "trunk_mode": "auto",
+                        "vlan": null
+                    },
+                    {
+                        "allowed_vlans": null,
+                        "description": "Conexion a VPX-1",
+                        "mode": "access",
+                        "name": "GigabitEthernet0/1",
+                        "trunk_mode": null,
+                        "vlan": 10
+                    }
+                ],
+                "management": {
+                    "interface": "GigabitEthernet0/1",
+                    "ip": "192.168.130.240"
+                },
+                "vlans": [
+                    {
+                        "id": 10,
+                        "name": "Ingenieria"
+                    },
+                    {
+                        "id": 20,
+                        "name": "Produccion"
+                    },
+                    {
+                        "id": 30,
+                        "name": "Finanzas"
+                    }
+                ]
+            },
+            {
+                "config_spec": [
+                    {
+                        "config_file": "vlan.cfg",
+                        "data_path": "vlans",
+                        "template": "vlans.j2",
+                        "type": "vlans"
+                    },
+                    {
+                        "config_file": "int_trunk.cfg",
+                        "data_path": "interfaces",
+                        "template": "int_trunk.j2",
+                        "type": "interfaces_trunk"
+                    },
+                    {
+                        "config_file": "int_access.cfg",
+                        "data_path": "interfaces",
+                        "template": "int_access.j2",
+                        "type": "interfaces_access"
+                    }
+                ],
+                "connection": {
+                    "device_type": "cisco_ios",
+                    "global_delay_factor": 1,
+                    "host": "192.168.130.241",
+                    "password": "cisco123",
+                    "ssh_config_file": "~/.ssh/config",
+                    "username": "cisco"
+                },
+                "hostname": "SW3",
+                "interfaces": [
+                    {
+                        "allowed_vlans": [
+                            10,
+                            20,
+                            30
+                        ],
+                        "description": "Conexion a SW1",
+                        "mode": "trunk",
+                        "name": "GigabitEthernet0/0",
+                        "trunk_mode": "auto",
+                        "vlan": null
+                    }
+                ],
+                "management": {
+                    "interface": "GigabitEthernet0/2",
+                    "ip": "192.168.130.241"
+                },
+                "vlans": [
+                    {
+                        "id": 10,
+                        "name": "Ingenieria"
+                    },
+                    {
+                        "id": 20,
+                        "name": "Produccion"
+                    },
+                    {
+                        "id": 30,
+                        "name": "Finanzas"
+                    }
+                ]
+            }
+        ],
+        "group_names": [
+            "cisco_ios_access"
+        ],
+        "groups": {
+            "all": [
+                "SW1",
+                "SW3"
+            ],
+            "cisco_ios_access": [
+                "SW1",
+                "SW3"
+            ],
+            "ungrouped": []
+        },
+        "inventory_dir": "/home/Netmiko/ansible/ejemplo1",
+        "inventory_file": "/home/Netmiko/ansible/ejemplo1/inventario.ini",
+        "inventory_hostname": "SW1",
+        "inventory_hostname_short": "SW1",
+        "playbook_dir": "/home/Netmiko/ansible/ejemplo1"
+    }
+}
+
+TASK [Mostrar una variable especifica del hostvars] *******************************************************************************************************************
+ok: [SW1] => {
+    "hostvars[inventory_hostname].playbook_dir": "/home/Netmiko/ansible/ejemplo1"
+}
+ok: [SW3] => {
+    "hostvars[inventory_hostname].playbook_dir": "/home/Netmiko/ansible/ejemplo1"
+}
+
+TASK [Mostra el contenido del archivo JSON Schema] ********************************************************************************************************************
+ok: [SW1 -> localhost] => {
+    "msg": {
+        "$schema": "https://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+            "modelo": {
+                "additionalProperties": false,
+                "properties": {
+                    "infra_spec": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "devices": {
+                                "items": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "connection": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "device_type": {
+                                                    "maxLength": 30,
+                                                    "type": "string"
+                                                },
+                                                "global_delay_factor": {
+                                                    "minimum": 0,
+                                                    "type": "number"
+                                                },
+                                                "host": {
+                                                    "oneOf": [
+                                                        {
+                                                            "format": "ipv4"
+                                                        },
+                                                        {
+                                                            "format": "ipv6"
+                                                        }
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "password": {
+                                                    "maxLength": 50,
+                                                    "type": "string"
+                                                },
+                                                "ssh_config_file": {
+                                                    "maxLength": 100,
+                                                    "type": "string"
+                                                },
+                                                "username": {
+                                                    "maxLength": 50,
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "device_type",
+                                                "host",
+                                                "username",
+                                                "password"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "hostname": {
+                                            "maxLength": 20,
+                                            "type": "string"
+                                        },
+                                        "interfaces": {
+                                            "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "allowed_vlans": {
+                                                        "items": {
+                                                            "maximum": 30,
+                                                            "minimum": 1,
+                                                            "type": "integer"
+                                                        },
+                                                        "type": [
+                                                            "array",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "description": {
+                                                        "maxLength": 100,
+                                                        "type": "string"
+                                                    },
+                                                    "mode": {
+                                                        "enum": [
+                                                            "access",
+                                                            "trunk"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "maxLength": 30,
+                                                        "type": "string"
+                                                    },
+                                                    "trunk_mode": {
+                                                        "enum": [
+                                                            "auto",
+                                                            "on",
+                                                            "off",
+                                                            null
+                                                        ],
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "vlan": {
+                                                        "maximum": 4094,
+                                                        "minimum": 1,
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "description",
+                                                    "mode"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "management": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "interface": {
+                                                    "maxLength": 30,
+                                                    "type": "string"
+                                                },
+                                                "ip": {
+                                                    "oneOf": [
+                                                        {
+                                                            "format": "ipv4"
+                                                        },
+                                                        {
+                                                            "format": "ipv6"
+                                                        }
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "ip",
+                                                "interface"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "hostname",
+                                        "management",
+                                        "connection",
+                                        "interfaces"
+                                    ],
+                                    "type": "object"
+                                },
+                                "minItems": 1,
+                                "type": "array"
+                            },
+                            "hosts_group": {
+                                "maxLength": 50,
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "devices",
+                            "hosts_group"
+                        ],
+                        "type": "object"
+                    },
+                    "metadatos": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "autor": {
+                                "maxLength": 50,
+                                "type": "string"
+                            },
+                            "fecha_creacion": {
+                                "format": "date-time",
+                                "type": "string"
+                            },
+                            "proyecto": {
+                                "maxLength": 30,
+                                "type": "string"
+                            },
+                            "version": {
+                                "maxLength": 20,
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "proyecto",
+                            "version",
+                            "autor",
+                            "fecha_creacion"
+                        ],
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "metadatos",
+                    "infra_spec"
+                ],
+                "type": "object"
+            }
+        },
+        "required": [
+            "modelo"
+        ],
+        "title": "Devices Configuration Schema",
+        "type": "object"
+    }
+}
+ok: [SW3 -> localhost] => {
+    "msg": {
+        "$schema": "https://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+            "modelo": {
+                "additionalProperties": false,
+                "properties": {
+                    "infra_spec": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "devices": {
+                                "items": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "connection": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "device_type": {
+                                                    "maxLength": 30,
+                                                    "type": "string"
+                                                },
+                                                "global_delay_factor": {
+                                                    "minimum": 0,
+                                                    "type": "number"
+                                                },
+                                                "host": {
+                                                    "oneOf": [
+                                                        {
+                                                            "format": "ipv4"
+                                                        },
+                                                        {
+                                                            "format": "ipv6"
+                                                        }
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "password": {
+                                                    "maxLength": 50,
+                                                    "type": "string"
+                                                },
+                                                "ssh_config_file": {
+                                                    "maxLength": 100,
+                                                    "type": "string"
+                                                },
+                                                "username": {
+                                                    "maxLength": 50,
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "device_type",
+                                                "host",
+                                                "username",
+                                                "password"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "hostname": {
+                                            "maxLength": 20,
+                                            "type": "string"
+                                        },
+                                        "interfaces": {
+                                            "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "allowed_vlans": {
+                                                        "items": {
+                                                            "maximum": 30,
+                                                            "minimum": 1,
+                                                            "type": "integer"
+                                                        },
+                                                        "type": [
+                                                            "array",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "description": {
+                                                        "maxLength": 100,
+                                                        "type": "string"
+                                                    },
+                                                    "mode": {
+                                                        "enum": [
+                                                            "access",
+                                                            "trunk"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "maxLength": 30,
+                                                        "type": "string"
+                                                    },
+                                                    "trunk_mode": {
+                                                        "enum": [
+                                                            "auto",
+                                                            "on",
+                                                            "off",
+                                                            null
+                                                        ],
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "vlan": {
+                                                        "maximum": 4094,
+                                                        "minimum": 1,
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "description",
+                                                    "mode"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "management": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "interface": {
+                                                    "maxLength": 30,
+                                                    "type": "string"
+                                                },
+                                                "ip": {
+                                                    "oneOf": [
+                                                        {
+                                                            "format": "ipv4"
+                                                        },
+                                                        {
+                                                            "format": "ipv6"
+                                                        }
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "ip",
+                                                "interface"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "hostname",
+                                        "management",
+                                        "connection",
+                                        "interfaces"
+                                    ],
+                                    "type": "object"
+                                },
+                                "minItems": 1,
+                                "type": "array"
+                            },
+                            "hosts_group": {
+                                "maxLength": 50,
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "devices",
+                            "hosts_group"
+                        ],
+                        "type": "object"
+                    },
+                    "metadatos": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "autor": {
+                                "maxLength": 50,
+                                "type": "string"
+                            },
+                            "fecha_creacion": {
+                                "format": "date-time",
+                                "type": "string"
+                            },
+                            "proyecto": {
+                                "maxLength": 30,
+                                "type": "string"
+                            },
+                            "version": {
+                                "maxLength": 20,
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "proyecto",
+                            "version",
+                            "autor",
+                            "fecha_creacion"
+                        ],
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "metadatos",
+                    "infra_spec"
+                ],
+                "type": "object"
+            }
+        },
+        "required": [
+            "modelo"
+        ],
+        "title": "Devices Configuration Schema",
+        "type": "object"
+    }
+}
+
+PLAY RECAP ************************************************************************************************************************************************************
+SW1                        : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+SW3                        : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
